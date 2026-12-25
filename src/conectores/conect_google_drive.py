@@ -26,6 +26,7 @@ def buscar_credenciais():
             # 🔹 Salva o token
             with open(TOKEN_PATH, "w") as token:
                 token.write(creds.to_json())
+                log.info("\n✅Token salvo com sucesso")
 
             log.info("\n✅Google Drive autenticado com sucesso")
         return creds

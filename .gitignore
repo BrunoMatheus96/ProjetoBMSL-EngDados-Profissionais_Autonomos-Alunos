@@ -176,7 +176,7 @@ conda-meta/
 .mypy_cache/
 .dmypy.json
 dmypy.json
-credencial/
+autenticacoes/
 credencial_google_drive.json
 
 # Pyre type checker
