@@ -1,30 +1,17 @@
 import os
 from pathlib import Path
+
 from dotenv import load_dotenv
 
-BASE_ENV = Path(__file__).resolve().parents[2]
+BASE_DIR = Path(__file__).resolve().parents[2]   # raiz do projeto
 
-# Carrega o .env pelo caminho absoluto, independente de onde o script é executado
-load_dotenv(BASE_ENV / ".env")
+# Carrega o .env pelo caminho absoluto
+load_dotenv(BASE_DIR / ".env")
 
-SCOPES = os.getenv("SCOPES")
+# "a,b" -> ["a", "b"]
+SCOPES = [s.strip() for s in os.getenv("SCOPES", "").split(",") if s.strip()]
 
-# 📌 Caminho da pasta atual (conectores)
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-# 📌 Subpasta onde estão os JSONs
-JSON_DIR = os.path.join(BASE_DIR, "arquivos_json")
-
-# 📌 Caminhos completos
-TOKEN_PATH = os.path.join(JSON_DIR, "token.json")
-CREDENCIAIS_PATH = os.path.join(JSON_DIR, "google_credenciais.json")
-
-# 📌 Caminho da pasta atual (autenticacoes)
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-# 📌 Subpasta onde estão os JSONs
-JSON_DIR = os.path.join(BASE_DIR, "arquivos_json")
-
-# 📌 Caminhos completos
-TOKEN_PATH = os.path.join(JSON_DIR, "token.json")
-CREDENCIAIS_PATH = os.path.join(JSON_DIR, "google_credenciais.json")
+# Credenciais (pasta ignorada pelo Git)
+JSON_DIR = BASE_DIR / "credencial"
+CREDENCIAIS_PATH = JSON_DIR / "credencial_google_drive.json"
+TOKEN_PATH = JSON_DIR / "token.json"
