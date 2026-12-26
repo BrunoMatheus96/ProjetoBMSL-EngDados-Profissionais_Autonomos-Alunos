@@ -1,7 +1,9 @@
-from src.conectores.conect_google_drive import buscar_credenciais
+
+from src.conectores.conect_servico_google_drive import criar_servico, listar_arquivos
+
 
 def main():
-    buscar_credenciais()
+    ''
 
 if __name__ == "__main__":
     main()

@@ -15,3 +15,6 @@ SCOPES = [s.strip() for s in os.getenv("SCOPES", "").split(",") if s.strip()]
 JSON_DIR = BASE_DIR / "autenticacoes"
 CREDENCIAIS_PATH = JSON_DIR / "credencial_google_drive.json"
 TOKEN_PATH = JSON_DIR / "token.json"
+
+MIME_SHEETS = "application/vnd.google-apps.spreadsheet"
+MIME_XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
